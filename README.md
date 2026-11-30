@@ -331,7 +331,7 @@ rotina();
 
 <img
   width="60%"
-  src="https://streak-stats.demolab.com?user=TrashYukon9&theme=dark&hide_border=true&background=0D1117&ring=299452&fire=299452&currStreakLabel=299452&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8B949E"
+  src="https://streak-stats.demolab.com?user=WnDaniel9&theme=dark&hide_border=true&background=0D1117&ring=299452&fire=299452&currStreakLabel=299452&sideLabels=FFFFFF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=8B949E"
   alt="Sequência de contribuições"
 />
 
@@ -365,7 +365,7 @@ rotina();
 
 <img
   width="100%"
-  src="https://github-readme-activity-graph.vercel.app/graph?username=TrashYukon9&bg_color=0D1117&color=FFFFFF&line=299452&point=299452&area=true&area_color=299452&hide_border=true&custom_title=Gráfico%20de%20Contribuições&radius=8"
+  src="https://github-readme-activity-graph.vercel.app/graph?username=WnDaniel9&bg_color=0D1117&color=FFFFFF&line=299452&point=299452&area=true&area_color=299452&hide_border=true&custom_title=Gráfico%20de%20Contribuições&radius=8"
   alt="Gráfico de Atividade"
 />
 
@@ -400,16 +400,16 @@ rotina();
 <picture>
   <source
     media="(prefers-color-scheme: dark)"
-    srcset="https://raw.githubusercontent.com/TrashYukon9/TrashYukon9/gh-pages/github-contribution-grid-snake-dark.svg"
+    srcset="https://raw.githubusercontent.com/WnDaniel9/WnDaniel9/gh-pages/github-contribution-grid-snake-dark.svg"
   />
 
   <source
     media="(prefers-color-scheme: light)"
-    srcset="https://raw.githubusercontent.com/TrashYukon9/TrashYukon9/gh-pages/github-contribution-grid-snake.svg"
+    srcset="https://raw.githubusercontent.com/WnDaniel9/WnDaniel9/gh-pages/github-contribution-grid-snake.svg"
   />
 
   <img
-    src="https://raw.githubusercontent.com/TrashYukon9/TrashYukon9/gh-pages/github-contribution-grid-snake-dark.svg"
+    src="https://raw.githubusercontent.com/WnDaniel9/WnDaniel9/gh-pages/github-contribution-grid-snake-dark.svg"
     alt="Animação das contribuições do GitHub"
   />
 </picture>
@@ -468,7 +468,7 @@ rotina();
 <br><br>
 
 <img
-  src="https://komarev.com/ghpvc/?username=TrashYukon9&label=VISITAS+AO+PERFIL&color=299452&style=flat-square"
+  src="https://komarev.com/ghpvc/?username=WnDaniel9&label=VISITAS+AO+PERFIL&color=299452&style=flat-square"
   alt="Visualizações do perfil"
 />
 
