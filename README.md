@@ -206,16 +206,12 @@ while (true) {
 
 <h3 align="center">🌦️ WEATHER LAB</h3>
 
-<a href="https://weather-lab-wn.vercel.app/">
-  <img src="https://raw.githubusercontent.com/WnDaniel9/Weather-Lab/main/docs/01-inicio.png" width="100%" alt="Preview do Weather Lab" />
-</a>
-
 <p align="center">
-  App de clima com previsão por hora e de 7 dias, qualidade do ar e globo 3D interativo. Em português, inglês e espanhol.
+  App de clima com previsão detalhada, qualidade do ar e globo 3D interativo.
 </p>
 
 <p align="center">
-  <code>React</code> <code>TypeScript</code> <code>Three.js</code> <code>Vite</code> <code>Open-Meteo API</code>
+  <code>React</code> <code>TypeScript</code> <code>Three.js</code> <code>Vite</code>
 </p>
 
 <p align="center">
