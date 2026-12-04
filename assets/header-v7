@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Winicius Daniel - Software Developer">
+  <title>Winicius Daniel - Software Developer</title>
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="80%" r="65%">
+      <stop offset="0%" stop-color="#299452" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="handGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E6FFEF" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#5BE38F" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#299452" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5BE38F" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#5BE38F" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- luz verde de contorno no personagem -->
+    <filter id="rim" x="-30%" y="-30%" width="160%" height="160%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="3" result="b"/>
+      <feFlood flood-color="#5BE38F" flood-opacity=".55"/>
+      <feComposite in2="b" operator="in" result="g"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#299452" fill-opacity="0.13"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="360" rx="18"/></clipPath>
+  </defs>
+
+  <style>
+    /* ---- Linha do tempo ----
+       0.2s  trono se monta
+       0.5s  encapuzado entra de lado, já segurando as branches da esquerda
+       2.6s  pula e senta no trono
+       3.05s estende a outra mão e puxa as branches da direita
+       3.9s  puxa as duas mãos juntas para o centro
+       4.35s mãos se conectam: brilho forte e as branches acendem
+       4.5s  energia passa a fluir pelas branches
+       4.9s  nome e slogan aparecem
+       5.4s  pulsos de energia em loop                 */
+
+    .pixel { shape-rendering: crispEdges; }
+
+    .throne { opacity:0; transform-box:fill-box; transform-origin:50% 100%;
+               animation: build 1s steps(6) .2s forwards; }
+
+    .walk  { animation: walkIn 2.1s cubic-bezier(.25,.1,.3,1) .5s both; }
+    .hop   { animation: hop .3s ease-out 2.6s both; }
+    .walker { animation: vanish 0s linear 2.9s forwards; }
+    .frameA { animation: frameA .42s steps(1) infinite; }
+    .frameB { animation: frameB .42s steps(1) infinite; }
+    .bob   { animation: bob .42s ease-in-out infinite; }
+
+    .held  { fill:none; stroke:#299452; stroke-width:1.6; stroke-opacity:.6; }
+    .heldIn { opacity:0; animation: appear .5s ease .3s forwards; }
+
+    .seat  { opacity:0; animation: appear 0s linear 2.9s forwards; }
+    /* braços: estendidos -> puxam juntos para o centro */
+    .slideL { animation: slideL .45s cubic-bezier(.55,0,.35,1) 3.9s both; }
+    .slideR { animation: slideR .45s cubic-bezier(.55,0,.35,1) 3.9s both; }
+    .armL  { animation: slideL .45s cubic-bezier(.55,0,.35,1) 3.9s both, vanish 0s linear 4.35s forwards; }
+    .armR  { opacity:0; animation: appear .15s ease 3.05s forwards, slideR .45s cubic-bezier(.55,0,.35,1) 3.9s both, vanish 0s linear 4.35s forwards; }
+    .join  { opacity:0; animation: appear 0s linear 4.35s forwards; }
+
+    /* brilho das mãos */
+    .orbL  { transform-box:fill-box; transform-origin:center; animation: orbBeat 2s ease-in-out infinite, vanish 0s linear 4.35s forwards; }
+    .orbR  { opacity:0; transform-box:fill-box; transform-origin:center;
+              animation: orbIn .4s ease-out 3.1s forwards, orbBeat 2s ease-in-out 3.5s infinite, vanish 0s linear 4.35s forwards; }
+    .orbFade { animation: vanish 0s linear 4.35s forwards; }
+    .orbC  { opacity:0; transform-box:fill-box; transform-origin:center;
+              animation: orbIn .3s ease-out 4.35s forwards, orbBeat 1.8s ease-in-out 4.7s infinite; }
+    .flash { opacity:0; transform-box:fill-box; transform-origin:center;
+              animation: flash 1.1s ease-out 4.35s forwards; }
+
+    /* branches ficam apagadas até as mãos se unirem, depois acendem */
+    .dim   { opacity:.35; animation: brighten .7s ease 4.35s forwards; }
+    .floor { opacity:0; animation: appear .8s ease 4.35s forwards; }
+
+    .base  { fill:none; stroke:#299452; stroke-width:1.6; stroke-opacity:.6;
+              stroke-dasharray:1000; stroke-dashoffset:1000;
+              animation: draw .8s cubic-bezier(.3,0,.2,1) forwards; }
+    .pulse { fill:none; stroke:#7CF5A6; stroke-width:3; stroke-linecap:round;
+              stroke-dasharray:60 940; stroke-dashoffset:1000; opacity:0;
+              animation: flow 4.2s linear infinite, appear .6s ease forwards; }
+
+    .spark { fill:#7CF5A6; opacity:0; animation: twinkle 3.2s ease-in-out infinite; }
+    .late  { opacity:0; animation: appear .8s ease 5.2s forwards; }
+
+    .name  { opacity:0; animation: rise 1s cubic-bezier(.2,.8,.2,1) 5s forwards; }
+    .role  { opacity:0; animation: rise 1s ease 5.4s forwards; }
+    .line  { stroke:#299452; stroke-width:1.5; stroke-dasharray:360; stroke-dashoffset:360;
+              animation: draw 1s ease 5.2s forwards; }
+    .label { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; fill:#5BE38F; opacity:0;
+              animation: fadeLabel .8s ease 5.6s forwards; }
+    .meta  { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; fill:#8B949E; }
+    .cursor { animation: blink 1s steps(1) infinite; }
+
+    @keyframes build   { 0% { opacity:1; transform:scaleY(0); } 100% { opacity:1; transform:scaleY(1); } }
+    @keyframes walkIn  { from { transform:translateX(-680px); } to { transform:translateX(0); } }
+    @keyframes hop     { 0% { transform:translateY(30px); } 55% { transform:translateY(-8px); } 100% { transform:translateY(0); } }
+    @keyframes frameA  { 0% { opacity:1; } 50% { opacity:0; } }
+    @keyframes frameB  { 0% { opacity:0; } 50% { opacity:1; } }
+    @keyframes bob     { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-3px); } }
+    @keyframes appear  { to { opacity:1; } }
+    @keyframes vanish  { to { opacity:0; visibility:hidden; } }
+    @keyframes slideL  { from { transform:translateX(0); } to { transform:translateX(45px); } }
+    @keyframes slideR  { from { transform:translateX(0); } to { transform:translateX(-45px); } }
+    @keyframes brighten { to { opacity:1; } }
+    @keyframes orbIn   { from { opacity:0; transform:scale(.2); } to { opacity:1; transform:scale(1); } }
+    @keyframes orbBeat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.25); } }
+    @keyframes flash   { 0% { opacity:1; transform:scale(.3); } 100% { opacity:0; transform:scale(6); } }
+    @keyframes draw    { to { stroke-dashoffset:0; } }
+    @keyframes flow    { from { stroke-dashoffset:0; } to { stroke-dashoffset:-1000; } }
+    @keyframes twinkle { 0%,100% { opacity:0; } 50% { opacity:.8; } }
+    @keyframes rise    { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeLabel { to { opacity:.65; } }
+    @keyframes blink   { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation:none !important; }
+      .throne, .seat, .join, .orbC, .floor, .dim, .late, .name, .role, .heldIn { opacity:1; }
+      .walker, .armL, .armR, .orbL, .orbR { display:none; } .slideL { transform:translateX(45px); } .slideR { transform:translateX(-45px); }
+      .base { stroke-dashoffset:0; } .pulse { display:none; }
+      .line { stroke-dashoffset:0; } .label { opacity:.65; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="360" fill="#0D1117"/>
+    <rect width="1200" height="360" fill="url(#dots)"/>
+    <rect width="1200" height="360" fill="url(#bgGlow)"/>
+
+    <g filter="url(#glow)"><circle class="spark" cx="120" cy="70" r="1.0" style="animation-delay:0.00s"/><circle class="spark" cx="330" cy="40" r="1.4" style="animation-delay:0.37s"/><circle class="spark" cx="470" cy="210" r="1.8" style="animation-delay:0.74s"/><circle class="spark" cx="760" cy="60" r="1.0" style="animation-delay:1.11s"/><circle class="spark" cx="1080" cy="160" r="1.4" style="animation-delay:1.48s"/><circle class="spark" cx="1150" cy="260" r="1.8" style="animation-delay:1.85s"/><circle class="spark" cx="980" cy="300" r="1.0" style="animation-delay:2.22s"/><circle class="spark" cx="700" cy="220" r="1.4" style="animation-delay:2.59s"/><circle class="spark" cx="380" cy="300" r="1.8" style="animation-delay:2.96s"/><circle class="spark" cx="150" cy="260" r="1.0" style="animation-delay:0.33s"/><circle class="spark" cx="880" cy="30" r="1.4" style="animation-delay:0.70s"/><circle class="spark" cx="240" cy="150" r="1.8" style="animation-delay:1.07s"/></g>
+
+    <ellipse class="floor" cx="600" cy="352" rx="260" ry="16" fill="url(#floorGlow)"/>
+    <line x1="0" y1="352" x2="1200" y2="352" stroke="#299452" stroke-opacity=".18"/>
+
+    <!-- Trono de blocos de código -->
+    <g class="throne pixel"><rect x="560" y="212" width="80" height="100" fill="#262C34"/><rect x="565" y="217" width="70" height="90" fill="#1C2128"/><rect x="570" y="242" width="10" height="10" fill="#262C34"/><rect x="585" y="242" width="10" height="10" fill="#262C34"/><rect x="600" y="242" width="10" height="10" fill="#262C34"/><rect x="615" y="242" width="10" height="10" fill="#262C34"/><rect x="570" y="257" width="10" height="10" fill="#262C34"/><rect x="585" y="257" width="10" height="10" fill="#262C34"/><rect x="600" y="257" width="10" height="10" fill="#262C34"/><rect x="615" y="257" width="10" height="10" fill="#262C34"/><rect x="570" y="272" width="10" height="10" fill="#262C34"/><rect x="585" y="272" width="10" height="10" fill="#262C34"/><rect x="600" y="272" width="10" height="10" fill="#262C34"/><rect x="615" y="272" width="10" height="10" fill="#262C34"/><rect x="570" y="287" width="10" height="10" fill="#262C34"/><rect x="585" y="287" width="10" height="10" fill="#262C34"/><rect x="600" y="287" width="10" height="10" fill="#262C34"/><rect x="615" y="287" width="10" height="10" fill="#262C34"/><rect x="560" y="212" width="80" height="5" fill="#299452"/><rect x="560" y="212" width="5" height="100" fill="#299452"/><rect x="635" y="212" width="5" height="100" fill="#299452"/><rect x="575" y="177" width="5" height="5" fill="#5BE38F"/><rect x="605" y="177" width="5" height="5" fill="#5BE38F"/><rect x="615" y="177" width="5" height="5" fill="#5BE38F"/><rect x="570" y="182" width="5" height="5" fill="#5BE38F"/><rect x="600" y="182" width="5" height="5" fill="#5BE38F"/><rect x="620" y="182" width="5" height="5" fill="#5BE38F"/><rect x="565" y="187" width="5" height="5" fill="#5BE38F"/><rect x="595" y="187" width="5" height="5" fill="#5BE38F"/><rect x="625" y="187" width="5" height="5" fill="#5BE38F"/><rect x="570" y="192" width="5" height="5" fill="#5BE38F"/><rect x="590" y="192" width="5" height="5" fill="#5BE38F"/><rect x="620" y="192" width="5" height="5" fill="#5BE38F"/><rect x="575" y="197" width="5" height="5" fill="#5BE38F"/><rect x="585" y="197" width="5" height="5" fill="#5BE38F"/><rect x="615" y="197" width="5" height="5" fill="#5BE38F"/><rect x="535" y="282" width="30" height="15" fill="#262C34"/><rect x="635" y="282" width="30" height="15" fill="#262C34"/><rect x="535" y="282" width="30" height="5" fill="#299452"/><rect x="635" y="282" width="30" height="5" fill="#299452"/><rect x="535" y="297" width="130" height="20" fill="#262C34"/><rect x="535" y="297" width="130" height="5" fill="#299452"/><rect x="540" y="302" width="120" height="10" fill="#1C2128"/><rect x="540" y="317" width="20" height="35" fill="#262C34"/><rect x="640" y="317" width="20" height="35" fill="#262C34"/><rect x="560" y="332" width="80" height="10" fill="#1C2128"/></g>
+
+    <!-- Branches da direita: crescem quando ele ergue a outra mão -->
+    <g class="slideR">
+      <g class="dim" filter="url(#softGlow)"><path class="base" pathLength="1000" style="animation-delay:3.15s" d="M645,267 C735,267 795,187 910,127 S1090,40 1210,30 L2180,30"/><path class="base" pathLength="1000" style="animation-delay:3.22s" d="M645,267 C745,267 825,217 940,182 S1110,120 1210,118 L2180,118"/><path class="base" pathLength="1000" style="animation-delay:3.29s" d="M645,267 C745,268 835,262 950,252 S1100,214 1210,212 L2180,212"/><path class="base" pathLength="1000" style="animation-delay:3.36s" d="M645,267 C735,272 785,327 910,333 S1090,322 1210,320 L2180,320"/></g>
+      <circle class="orbR" cx="645" cy="267" r="11" fill="url(#handGlow)" filter="url(#glow)"/>
+    </g>
+
+    <!-- Pulsos de energia (depois que tudo se conecta) -->
+    <g filter="url(#glow)" transform="translate(45,0)"><path class="pulse" pathLength="1000" style="animation-delay:0s,4.5s" d="M555,267 C465,267 405,187 290,127 S110,40 -10,30"/><path class="pulse" pathLength="1000" style="animation-delay:-1.6s,4.5s" d="M555,267 C455,267 375,217 260,182 S90,120 -10,118"/><path class="pulse" pathLength="1000" style="animation-delay:-3.1s,4.5s" d="M555,267 C455,268 365,262 250,252 S100,214 -10,212"/><path class="pulse" pathLength="1000" style="animation-delay:-0.8s,4.5s" d="M555,267 C465,272 415,327 290,333 S110,322 -10,320"/></g>
+    <g filter="url(#glow)" transform="translate(-45,0)"><path class="pulse" pathLength="1000" style="animation-delay:-2.3s,4.5s" d="M645,267 C735,267 795,187 910,127 S1090,40 1210,30"/><path class="pulse" pathLength="1000" style="animation-delay:-0.4s,4.5s" d="M645,267 C745,267 825,217 940,182 S1110,120 1210,118"/><path class="pulse" pathLength="1000" style="animation-delay:-2.7s,4.5s" d="M645,267 C745,268 835,262 950,252 S1100,214 1210,212"/><path class="pulse" pathLength="1000" style="animation-delay:-1.2s,4.5s" d="M645,267 C735,272 785,327 910,333 S1090,322 1210,320"/></g>
+
+    <!-- Personagem sentado -->
+    <g class="seat pixel" filter="url(#rim)">
+      <rect x="595" y="222" width="10" height="5" fill="#26332C"/><rect x="590" y="227" width="5" height="5" fill="#26332C"/><rect x="595" y="227" width="10" height="5" fill="#06080B"/><rect x="605" y="227" width="5" height="5" fill="#26332C"/><rect x="585" y="232" width="5" height="5" fill="#26332C"/><rect x="590" y="232" width="20" height="5" fill="#06080B"/><rect x="610" y="232" width="5" height="5" fill="#26332C"/><rect x="585" y="237" width="5" height="5" fill="#26332C"/><rect x="590" y="237" width="5" height="5" fill="#06080B"/><rect x="595" y="237" width="10" height="5" fill="#000000"/><rect x="605" y="237" width="5" height="5" fill="#06080B"/><rect x="610" y="237" width="5" height="5" fill="#26332C"/><rect x="580" y="242" width="5" height="5" fill="#26332C"/><rect x="585" y="242" width="5" height="5" fill="#06080B"/><rect x="590" y="242" width="20" height="5" fill="#000000"/><rect x="610" y="242" width="5" height="5" fill="#06080B"/><rect x="615" y="242" width="5" height="5" fill="#26332C"/><rect x="580" y="247" width="5" height="5" fill="#26332C"/><rect x="585" y="247" width="5" height="5" fill="#06080B"/><rect x="590" y="247" width="20" height="5" fill="#000000"/><rect x="610" y="247" width="5" height="5" fill="#06080B"/><rect x="615" y="247" width="5" height="5" fill="#26332C"/><rect x="580" y="252" width="5" height="5" fill="#26332C"/><rect x="585" y="252" width="10" height="5" fill="#06080B"/><rect x="595" y="252" width="10" height="5" fill="#000000"/><rect x="605" y="252" width="10" height="5" fill="#06080B"/><rect x="615" y="252" width="5" height="5" fill="#26332C"/><rect x="580" y="257" width="5" height="5" fill="#26332C"/><rect x="585" y="257" width="30" height="5" fill="#06080B"/><rect x="615" y="257" width="5" height="5" fill="#26332C"/><rect x="575" y="262" width="5" height="5" fill="#26332C"/><rect x="580" y="262" width="15" height="5" fill="#06080B"/><rect x="595" y="262" width="10" height="5" fill="#173D2A"/><rect x="605" y="262" width="15" height="5" fill="#06080B"/><rect x="620" y="262" width="5" height="5" fill="#26332C"/><rect x="575" y="267" width="5" height="5" fill="#26332C"/><rect x="580" y="267" width="10" height="5" fill="#06080B"/><rect x="590" y="267" width="5" height="5" fill="#2D6A4F"/><rect x="595" y="267" width="10" height="5" fill="#173D2A"/><rect x="605" y="267" width="5" height="5" fill="#2D6A4F"/><rect x="610" y="267" width="10" height="5" fill="#06080B"/><rect x="620" y="267" width="5" height="5" fill="#26332C"/><rect x="575" y="272" width="5" height="5" fill="#26332C"/><rect x="580" y="272" width="10" height="5" fill="#06080B"/><rect x="590" y="272" width="5" height="5" fill="#2D6A4F"/><rect x="595" y="272" width="10" height="5" fill="#173D2A"/><rect x="605" y="272" width="5" height="5" fill="#2D6A4F"/><rect x="610" y="272" width="10" height="5" fill="#06080B"/><rect x="620" y="272" width="5" height="5" fill="#26332C"/><rect x="575" y="277" width="5" height="5" fill="#26332C"/><rect x="580" y="277" width="10" height="5" fill="#06080B"/><rect x="590" y="277" width="5" height="5" fill="#2D6A4F"/><rect x="595" y="277" width="10" height="5" fill="#173D2A"/><rect x="605" y="277" width="5" height="5" fill="#2D6A4F"/><rect x="610" y="277" width="10" height="5" fill="#06080B"/><rect x="620" y="277" width="5" height="5" fill="#26332C"/><rect x="575" y="282" width="5" height="5" fill="#26332C"/><rect x="580" y="282" width="10" height="5" fill="#06080B"/><rect x="590" y="282" width="5" height="5" fill="#2D6A4F"/><rect x="595" y="282" width="10" height="5" fill="#173D2A"/><rect x="605" y="282" width="5" height="5" fill="#2D6A4F"/><rect x="610" y="282" width="10" height="5" fill="#06080B"/><rect x="620" y="282" width="5" height="5" fill="#26332C"/><rect x="570" y="287" width="5" height="5" fill="#26332C"/><rect x="575" y="287" width="15" height="5" fill="#06080B"/><rect x="590" y="287" width="5" height="5" fill="#2D6A4F"/><rect x="595" y="287" width="10" height="5" fill="#173D2A"/><rect x="605" y="287" width="5" height="5" fill="#2D6A4F"/><rect x="610" y="287" width="15" height="5" fill="#06080B"/><rect x="625" y="287" width="5" height="5" fill="#26332C"/><rect x="570" y="292" width="5" height="5" fill="#26332C"/><rect x="575" y="292" width="15" height="5" fill="#06080B"/><rect x="590" y="292" width="5" height="5" fill="#2D6A4F"/><rect x="595" y="292" width="10" height="5" fill="#173D2A"/><rect x="605" y="292" width="5" height="5" fill="#2D6A4F"/><rect x="610" y="292" width="15" height="5" fill="#06080B"/><rect x="625" y="292" width="5" height="5" fill="#26332C"/><rect x="570" y="297" width="5" height="5" fill="#26332C"/><rect x="575" y="297" width="20" height="5" fill="#06080B"/><rect x="595" y="297" width="10" height="5" fill="#2D6A4F"/><rect x="605" y="297" width="20" height="5" fill="#06080B"/><rect x="625" y="297" width="5" height="5" fill="#26332C"/><rect x="570" y="302" width="5" height="5" fill="#26332C"/><rect x="575" y="302" width="50" height="5" fill="#06080B"/><rect x="625" y="302" width="5" height="5" fill="#26332C"/><rect x="575" y="307" width="5" height="5" fill="#26332C"/><rect x="580" y="307" width="10" height="5" fill="#06080B"/><rect x="590" y="307" width="5" height="5" fill="#26332C"/><rect x="605" y="307" width="5" height="5" fill="#26332C"/><rect x="610" y="307" width="10" height="5" fill="#06080B"/><rect x="620" y="307" width="5" height="5" fill="#26332C"/><rect x="575" y="312" width="5" height="5" fill="#26332C"/><rect x="580" y="312" width="10" height="5" fill="#06080B"/><rect x="590" y="312" width="5" height="5" fill="#26332C"/><rect x="605" y="312" width="5" height="5" fill="#26332C"/><rect x="610" y="312" width="10" height="5" fill="#06080B"/><rect x="620" y="312" width="5" height="5" fill="#26332C"/><rect x="575" y="317" width="20" height="5" fill="#14181D"/><rect x="605" y="317" width="20" height="5" fill="#14181D"/>
+      <g class="armL"><rect x="550" y="262" width="10" height="5" fill="#1E2B24"/><rect x="550" y="267" width="10" height="5" fill="#1E2B24"/><rect x="560" y="267" width="5" height="5" fill="#26332C"/><rect x="565" y="267" width="5" height="5" fill="#06080B"/><rect x="560" y="272" width="5" height="5" fill="#26332C"/><rect x="565" y="272" width="15" height="5" fill="#06080B"/><rect x="565" y="277" width="5" height="5" fill="#26332C"/><rect x="570" y="277" width="10" height="5" fill="#06080B"/></g>
+      <g class="armR"><rect x="640" y="262" width="10" height="5" fill="#1E2B24"/><rect x="630" y="267" width="5" height="5" fill="#06080B"/><rect x="635" y="267" width="5" height="5" fill="#26332C"/><rect x="640" y="267" width="10" height="5" fill="#1E2B24"/><rect x="620" y="272" width="15" height="5" fill="#06080B"/><rect x="635" y="272" width="5" height="5" fill="#26332C"/><rect x="620" y="277" width="10" height="5" fill="#06080B"/><rect x="630" y="277" width="5" height="5" fill="#26332C"/></g>
+      <g class="join"><rect x="595" y="262" width="10" height="5" fill="#1E2B24"/><rect x="590" y="267" width="5" height="5" fill="#26332C"/><rect x="595" y="267" width="10" height="5" fill="#1E2B24"/><rect x="605" y="267" width="5" height="5" fill="#26332C"/><rect x="585" y="272" width="5" height="5" fill="#26332C"/><rect x="590" y="272" width="20" height="5" fill="#06080B"/><rect x="610" y="272" width="5" height="5" fill="#26332C"/><rect x="580" y="277" width="5" height="5" fill="#26332C"/><rect x="585" y="277" width="10" height="5" fill="#06080B"/><rect x="605" y="277" width="10" height="5" fill="#06080B"/><rect x="615" y="277" width="5" height="5" fill="#26332C"/><rect x="575" y="282" width="5" height="5" fill="#26332C"/><rect x="580" y="282" width="5" height="5" fill="#06080B"/><rect x="615" y="282" width="5" height="5" fill="#06080B"/><rect x="620" y="282" width="5" height="5" fill="#26332C"/></g>
+    </g>
+
+    <!-- Energia na mão direita -->
+    <circle class="flash" cx="600" cy="267" r="18" fill="url(#handGlow)"/>
+    <circle class="orbC" cx="600" cy="267" r="17" fill="url(#handGlow)" filter="url(#glow)"/>
+
+    <!-- Entrada: anda de lado segurando as branches da esquerda -->
+    <g class="walk">
+      <g class="hop">
+        <g class="slideL">
+          <g class="dim"><g class="heldIn" filter="url(#softGlow)"><path class="held" d="M555,267 C465,267 405,187 290,127 S110,40 -10,30 L-980,30"/><path class="held" d="M555,267 C455,267 375,217 260,182 S90,120 -10,118 L-980,118"/><path class="held" d="M555,267 C455,268 365,262 250,252 S100,214 -10,212 L-980,212"/><path class="held" d="M555,267 C465,272 415,327 290,333 S110,322 -10,320 L-980,320"/></g></g>
+          <circle class="orbL" cx="555" cy="267" r="11" fill="url(#handGlow)" filter="url(#glow)"/>
+        </g>
+        <g class="walker pixel" filter="url(#rim)">
+          <g class="bob">
+            <g class="frameA"><rect x="585" y="227" width="10" height="5" fill="#26332C"/><rect x="580" y="232" width="5" height="5" fill="#26332C"/><rect x="585" y="232" width="10" height="5" fill="#06080B"/><rect x="595" y="232" width="5" height="5" fill="#26332C"/><rect x="575" y="237" width="5" height="5" fill="#26332C"/><rect x="580" y="237" width="20" height="5" fill="#06080B"/><rect x="600" y="237" width="5" height="5" fill="#26332C"/><rect x="575" y="242" width="5" height="5" fill="#26332C"/><rect x="580" y="242" width="15" height="5" fill="#06080B"/><rect x="595" y="242" width="5" height="5" fill="#000000"/><rect x="600" y="242" width="5" height="5" fill="#26332C"/><rect x="575" y="247" width="5" height="5" fill="#26332C"/><rect x="580" y="247" width="10" height="5" fill="#06080B"/><rect x="590" y="247" width="15" height="5" fill="#000000"/><rect x="605" y="247" width="5" height="5" fill="#26332C"/><rect x="575" y="252" width="5" height="5" fill="#26332C"/><rect x="580" y="252" width="15" height="5" fill="#06080B"/><rect x="595" y="252" width="5" height="5" fill="#000000"/><rect x="600" y="252" width="5" height="5" fill="#26332C"/><rect x="575" y="257" width="5" height="5" fill="#26332C"/><rect x="580" y="257" width="20" height="5" fill="#06080B"/><rect x="600" y="257" width="5" height="5" fill="#26332C"/><rect x="570" y="262" width="5" height="5" fill="#26332C"/><rect x="575" y="262" width="30" height="5" fill="#06080B"/><rect x="605" y="262" width="5" height="5" fill="#26332C"/><rect x="570" y="267" width="5" height="5" fill="#26332C"/><rect x="575" y="267" width="20" height="5" fill="#06080B"/><rect x="595" y="267" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="267" width="5" height="5" fill="#173D2A"/><rect x="605" y="267" width="5" height="5" fill="#26332C"/><rect x="570" y="272" width="5" height="5" fill="#26332C"/><rect x="575" y="272" width="20" height="5" fill="#06080B"/><rect x="595" y="272" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="272" width="5" height="5" fill="#173D2A"/><rect x="605" y="272" width="5" height="5" fill="#26332C"/><rect x="570" y="277" width="5" height="5" fill="#26332C"/><rect x="575" y="277" width="20" height="5" fill="#06080B"/><rect x="595" y="277" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="277" width="5" height="5" fill="#173D2A"/><rect x="605" y="277" width="5" height="5" fill="#26332C"/><rect x="570" y="282" width="5" height="5" fill="#26332C"/><rect x="575" y="282" width="20" height="5" fill="#06080B"/><rect x="595" y="282" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="282" width="5" height="5" fill="#173D2A"/><rect x="605" y="282" width="5" height="5" fill="#26332C"/><rect x="570" y="287" width="5" height="5" fill="#26332C"/><rect x="575" y="287" width="20" height="5" fill="#06080B"/><rect x="595" y="287" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="287" width="10" height="5" fill="#173D2A"/><rect x="610" y="287" width="5" height="5" fill="#26332C"/><rect x="570" y="292" width="5" height="5" fill="#26332C"/><rect x="575" y="292" width="20" height="5" fill="#06080B"/><rect x="595" y="292" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="292" width="10" height="5" fill="#173D2A"/><rect x="610" y="292" width="5" height="5" fill="#26332C"/><rect x="570" y="297" width="5" height="5" fill="#26332C"/><rect x="575" y="297" width="25" height="5" fill="#06080B"/><rect x="600" y="297" width="5" height="5" fill="#2D6A4F"/><rect x="605" y="297" width="5" height="5" fill="#173D2A"/><rect x="610" y="297" width="5" height="5" fill="#26332C"/><rect x="570" y="302" width="5" height="5" fill="#26332C"/><rect x="575" y="302" width="40" height="5" fill="#06080B"/><rect x="615" y="302" width="5" height="5" fill="#26332C"/><rect x="575" y="307" width="5" height="5" fill="#26332C"/><rect x="580" y="307" width="5" height="5" fill="#06080B"/><rect x="585" y="307" width="5" height="5" fill="#26332C"/><rect x="595" y="307" width="5" height="5" fill="#26332C"/><rect x="600" y="307" width="5" height="5" fill="#06080B"/><rect x="605" y="307" width="5" height="5" fill="#26332C"/><rect x="575" y="312" width="5" height="5" fill="#26332C"/><rect x="580" y="312" width="5" height="5" fill="#06080B"/><rect x="585" y="312" width="5" height="5" fill="#26332C"/><rect x="600" y="312" width="5" height="5" fill="#26332C"/><rect x="605" y="312" width="5" height="5" fill="#06080B"/><rect x="610" y="312" width="5" height="5" fill="#26332C"/><rect x="570" y="317" width="15" height="5" fill="#14181D"/><rect x="605" y="317" width="15" height="5" fill="#14181D"/></g>
+            <g class="frameB"><rect x="585" y="227" width="10" height="5" fill="#26332C"/><rect x="580" y="232" width="5" height="5" fill="#26332C"/><rect x="585" y="232" width="10" height="5" fill="#06080B"/><rect x="595" y="232" width="5" height="5" fill="#26332C"/><rect x="575" y="237" width="5" height="5" fill="#26332C"/><rect x="580" y="237" width="20" height="5" fill="#06080B"/><rect x="600" y="237" width="5" height="5" fill="#26332C"/><rect x="575" y="242" width="5" height="5" fill="#26332C"/><rect x="580" y="242" width="15" height="5" fill="#06080B"/><rect x="595" y="242" width="5" height="5" fill="#000000"/><rect x="600" y="242" width="5" height="5" fill="#26332C"/><rect x="575" y="247" width="5" height="5" fill="#26332C"/><rect x="580" y="247" width="10" height="5" fill="#06080B"/><rect x="590" y="247" width="15" height="5" fill="#000000"/><rect x="605" y="247" width="5" height="5" fill="#26332C"/><rect x="575" y="252" width="5" height="5" fill="#26332C"/><rect x="580" y="252" width="15" height="5" fill="#06080B"/><rect x="595" y="252" width="5" height="5" fill="#000000"/><rect x="600" y="252" width="5" height="5" fill="#26332C"/><rect x="575" y="257" width="5" height="5" fill="#26332C"/><rect x="580" y="257" width="20" height="5" fill="#06080B"/><rect x="600" y="257" width="5" height="5" fill="#26332C"/><rect x="570" y="262" width="5" height="5" fill="#26332C"/><rect x="575" y="262" width="30" height="5" fill="#06080B"/><rect x="605" y="262" width="5" height="5" fill="#26332C"/><rect x="570" y="267" width="5" height="5" fill="#26332C"/><rect x="575" y="267" width="20" height="5" fill="#06080B"/><rect x="595" y="267" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="267" width="5" height="5" fill="#173D2A"/><rect x="605" y="267" width="5" height="5" fill="#26332C"/><rect x="570" y="272" width="5" height="5" fill="#26332C"/><rect x="575" y="272" width="20" height="5" fill="#06080B"/><rect x="595" y="272" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="272" width="5" height="5" fill="#173D2A"/><rect x="605" y="272" width="5" height="5" fill="#26332C"/><rect x="570" y="277" width="5" height="5" fill="#26332C"/><rect x="575" y="277" width="20" height="5" fill="#06080B"/><rect x="595" y="277" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="277" width="5" height="5" fill="#173D2A"/><rect x="605" y="277" width="5" height="5" fill="#26332C"/><rect x="570" y="282" width="5" height="5" fill="#26332C"/><rect x="575" y="282" width="20" height="5" fill="#06080B"/><rect x="595" y="282" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="282" width="5" height="5" fill="#173D2A"/><rect x="605" y="282" width="5" height="5" fill="#26332C"/><rect x="570" y="287" width="5" height="5" fill="#26332C"/><rect x="575" y="287" width="20" height="5" fill="#06080B"/><rect x="595" y="287" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="287" width="10" height="5" fill="#173D2A"/><rect x="610" y="287" width="5" height="5" fill="#26332C"/><rect x="570" y="292" width="5" height="5" fill="#26332C"/><rect x="575" y="292" width="20" height="5" fill="#06080B"/><rect x="595" y="292" width="5" height="5" fill="#2D6A4F"/><rect x="600" y="292" width="10" height="5" fill="#173D2A"/><rect x="610" y="292" width="5" height="5" fill="#26332C"/><rect x="570" y="297" width="5" height="5" fill="#26332C"/><rect x="575" y="297" width="25" height="5" fill="#06080B"/><rect x="600" y="297" width="5" height="5" fill="#2D6A4F"/><rect x="605" y="297" width="5" height="5" fill="#173D2A"/><rect x="610" y="297" width="5" height="5" fill="#26332C"/><rect x="570" y="302" width="5" height="5" fill="#26332C"/><rect x="575" y="302" width="40" height="5" fill="#06080B"/><rect x="615" y="302" width="5" height="5" fill="#26332C"/><rect x="580" y="307" width="5" height="5" fill="#26332C"/><rect x="585" y="307" width="5" height="5" fill="#06080B"/><rect x="590" y="307" width="5" height="5" fill="#26332C"/><rect x="595" y="307" width="5" height="5" fill="#06080B"/><rect x="600" y="307" width="5" height="5" fill="#26332C"/><rect x="580" y="312" width="5" height="5" fill="#26332C"/><rect x="585" y="312" width="10" height="5" fill="#06080B"/><rect x="595" y="312" width="5" height="5" fill="#26332C"/><rect x="580" y="317" width="20" height="5" fill="#14181D"/></g>
+            <rect x="550" y="262" width="10" height="5" fill="#1E2B24"/><rect x="550" y="267" width="10" height="5" fill="#1E2B24"/><rect x="560" y="267" width="5" height="5" fill="#26332C"/><rect x="565" y="267" width="5" height="5" fill="#06080B"/><rect x="560" y="272" width="5" height="5" fill="#26332C"/><rect x="565" y="272" width="10" height="5" fill="#06080B"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Nomes das branches -->
+    <g class="late">
+      <text class="label" x="22" y="22">feat/react</text>
+      <text class="label" x="22" y="110">main</text>
+      <text class="label" x="22" y="310">study/java</text>
+      <text class="label" x="1178" y="22" text-anchor="end">feat/typescript</text>
+      <text class="label" x="1178" y="110" text-anchor="end">explore/backend</text>
+      <text class="label" x="1178" y="310" text-anchor="end">study/python</text>
+    </g>
+
+    <!-- Nome e slogan -->
+    <text class="name" x="600" y="100" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="56" font-weight="600" letter-spacing="2" fill="#E6EDF3">Winicius Daniel</text>
+    <line class="line" x1="420" y1="120" x2="780" y2="120"/>
+    <text class="role" x="600" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="5" fill="#5BE38F">Software Developer</text>
+
+    <text class="meta" x="26" y="342">$ git merge --all-timelines<tspan class="cursor" fill="#5BE38F"> ▍</tspan></text>
+    <text class="meta" x="1174" y="342" text-anchor="end">São Paulo · BR</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="18" fill="none" stroke="#299452" stroke-opacity=".45" stroke-width="1.5"/>
+</svg>
