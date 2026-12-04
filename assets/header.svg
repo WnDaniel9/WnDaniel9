@@ -1,168 +1,186 @@
-<svg
-  width="1000"
-  height="220"
-  viewBox="0 0 1000 220"
-  xmlns="http://www.w3.org/2000/svg"
->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Winicius Daniel - Software Developer">
+  <title>Winicius Daniel - Software Developer</title>
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#299452" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="textShade" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0D1117" stop-opacity="0.92"/>
+      <stop offset="70%" stop-color="#0D1117" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nameGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5BE38F"/>
+      <stop offset="50%" stop-color="#C9FFDC"/>
+      <stop offset="100%" stop-color="#5BE38F"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#299452" fill-opacity="0.13"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="360" rx="18"/></clipPath>
 
-  <!-- Background -->
-  <rect
-    x="1"
-    y="1"
-    width="998"
-    height="218"
-    rx="14"
-    fill="#0D1117"
-    stroke="#1F6F43"
-    stroke-width="2"
-  />
+    <!-- Fios (branches) -->
+    <path id="trunk" d="M-10,180 L230,180"/>
+    <path id="b1" d="M230,180 C360,180 400,70 560,58 S900,40 1210,30"/>
+    <path id="b2" d="M230,180 C380,180 450,118 640,112 S980,100 1210,108"/>
+    <path id="b3" d="M230,180 C380,180 450,246 640,252 S980,262 1210,250"/>
+    <path id="b4" d="M230,180 C360,180 400,300 560,312 S900,330 1210,334"/>
+    <path id="b1a" d="M560,58 C660,56 700,16 840,12 S1060,8 1210,6"/>
+    <path id="b2a" d="M900,104 C990,104 1020,152 1100,166 S1180,174 1210,174"/>
+    <path id="b3a" d="M900,258 C990,258 1020,212 1100,198 S1180,190 1210,190"/>
+    <path id="b4a" d="M560,312 C660,316 700,352 840,354 S1060,358 1210,358"/>
+  </defs>
 
-  <!-- Top bar -->
-  <rect
-    x="1"
-    y="1"
-    width="998"
-    height="46"
-    rx="14"
-    fill="#0A0F0C"
-  />
+  <style>
+    .base  { fill:none; stroke:#299452; stroke-width:1.6; stroke-opacity:.5;
+             stroke-dasharray:1000; stroke-dashoffset:1000;
+             animation: draw 2.6s cubic-bezier(.4,0,.2,1) forwards; }
+    .pulse { fill:none; stroke:#7CF5A6; stroke-width:3; stroke-linecap:round;
+             stroke-dasharray:60 940; stroke-dashoffset:1000; opacity:0;
+             animation: flow 4.5s linear infinite, show .6s ease 2.4s forwards; }
+    .trunk.base  { stroke-width:3; stroke-opacity:.8; }
+    .trunk.pulse { stroke-width:4.5; }
+    .d1 { animation-delay: .5s; }  .d2 { animation-delay: .7s; }
+    .d3 { animation-delay: .9s; }  .d4 { animation-delay: 1.1s; }
+    .d5 { animation-delay: 1.4s; } .d6 { animation-delay: 1.6s; }
+    .pulse.d1 { animation-delay: 0s, 2.4s; }   .pulse.d2 { animation-delay: -1.1s, 2.4s; }
+    .pulse.d3 { animation-delay: -2.2s, 2.4s; } .pulse.d4 { animation-delay: -3.3s, 2.4s; }
+    .pulse.d5 { animation-delay: -.6s, 2.4s; }  .pulse.d6 { animation-delay: -2.8s, 2.4s; }
 
-  <!-- Fix top bar bottom corners -->
-  <rect
-    x="1"
-    y="30"
-    width="998"
-    height="17"
-    fill="#0A0F0C"
-  />
+    .node { fill:#C9FFDC; transform-box:fill-box; transform-origin:center;
+            animation: beat 2.4s ease-in-out infinite; }
+    .ring { fill:none; stroke:#5BE38F; stroke-width:1.5; transform-box:fill-box; transform-origin:center;
+            animation: ripple 2.4s ease-out infinite; }
 
-  <!-- Terminal controls -->
-  <circle cx="28" cy="23" r="5" fill="#299452" opacity="0.30"/>
-  <circle cx="48" cy="23" r="5" fill="#299452" opacity="0.60"/>
-  <circle cx="68" cy="23" r="5" fill="#299452"/>
+    .late  { opacity:0; animation: show .8s ease 1.9s forwards; }
+    .spark { fill:#7CF5A6; animation: twinkle 3.2s ease-in-out infinite; opacity:0; }
 
-  <!-- Path -->
-  <text
-    x="100"
-    y="28"
-    fill="#6E7681"
-    font-family="monospace"
-    font-size="13"
-  >
-    ~/github/profile
-  </text>
+    .name { font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace;
+            font-weight:800; opacity:0;
+            animation: rise 1.2s cubic-bezier(.2,.8,.2,1) 1s forwards, flicker 7s linear 3s infinite; }
+    .role { font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
+            font-weight:600; letter-spacing:8px; opacity:0;
+            animation: rise 1s ease 1.6s forwards; }
+    .line { stroke:#299452; stroke-width:1.5; stroke-dasharray:440; stroke-dashoffset:440;
+            animation: draw 1.2s ease 1.5s forwards; }
+    .label { font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
+             font-size:12px; fill:#5BE38F; opacity:0; animation: fadeLabel .8s ease 2.6s forwards; }
+    .meta { font-family:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
+            font-size:13px; fill:#8B949E; }
+    .cursor { animation: blink 1s steps(1) infinite; }
 
-  <!-- User -->
-  <text
-    x="965"
-    y="28"
-    text-anchor="end"
-    fill="#6E7681"
-    font-family="monospace"
-    font-size="13"
-  >
-    winicius@github
-  </text>
+    @keyframes draw    { to { stroke-dashoffset:0; } }
+    @keyframes flow    { from { stroke-dashoffset:1000; } to { stroke-dashoffset:0; } }
+    @keyframes show    { to { opacity:1; } }
+    @keyframes beat    { 0%,100% { transform:scale(1); } 50% { transform:scale(1.45); } }
+    @keyframes ripple  { 0% { transform:scale(.6); opacity:.9; } 100% { transform:scale(2.8); opacity:0; } }
+    @keyframes twinkle { 0%,100% { opacity:0; } 50% { opacity:.85; } }
+    @keyframes rise    { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes fadeLabel { to { opacity:.65; } }
+    @keyframes blink   { 0%,49% { opacity:1; } 50%,100% { opacity:0; } }
+    @keyframes flicker { 0%,90%,93%,96%,100% { opacity:1; } 91.5% { opacity:.55; } 94.5% { opacity:.8; } }
 
-  <!-- Left accent -->
-  <rect
-    x="42"
-    y="77"
-    width="4"
-    height="82"
-    rx="2"
-    fill="#299452"
-  />
+    @media (prefers-reduced-motion: reduce) {
+      * { animation:none !important; }
+      .base { stroke-dashoffset:0; } .pulse { display:none; }
+      .name, .role, .label, .late { opacity:1; } .line { stroke-dashoffset:0; }
+    }
+  </style>
 
-  <!-- Small command -->
-  <text
-    x="75"
-    y="88"
-    fill="#299452"
-    font-family="monospace"
-    font-size="13"
-  >
-    $ whoami
-  </text>
+  <g clip-path="url(#frame)">
+    <!-- Fundo -->
+    <rect width="1200" height="360" fill="#0D1117"/>
+    <rect width="1200" height="360" fill="url(#dots)"/>
+    <rect width="1200" height="360" fill="url(#bgGlow)"/>
 
-  <!-- Name -->
-  <text
-    x="75"
-    y="130"
-    fill="#FFFFFF"
-    font-family="monospace"
-    font-size="36"
-    font-weight="bold"
-    letter-spacing="2"
-  >
-    WINICIUS DANIEL
-  </text>
+    <!-- Fios base (desenhados na entrada) -->
+    <g filter="url(#softGlow)">
+      <use href="#trunk" class="base trunk"/>
+      <use href="#b1" class="base d1"/>
+      <use href="#b2" class="base d2"/>
+      <use href="#b3" class="base d3"/>
+      <use href="#b4" class="base d4"/>
+      <use href="#b1a" class="base d5"/>
+      <use href="#b2a" class="base d6"/>
+      <use href="#b3a" class="base d5"/>
+      <use href="#b4a" class="base d6"/>
+    </g>
 
-  <!-- Role -->
-  <text
-    x="75"
-    y="163"
-    fill="#8B949E"
-    font-family="monospace"
-    font-size="17"
-    letter-spacing="2"
-  >
-    SOFTWARE DEVELOPER
-  </text>
+    <!-- Pulsos de energia correndo pelos fios -->
+    <g filter="url(#glow)">
+      <use href="#trunk" class="pulse trunk d1"/>
+      <use href="#b1" class="pulse d2"/>
+      <use href="#b2" class="pulse d3"/>
+      <use href="#b3" class="pulse d4"/>
+      <use href="#b4" class="pulse d1"/>
+      <use href="#b1a" class="pulse d5"/>
+      <use href="#b2a" class="pulse d6"/>
+      <use href="#b3a" class="pulse d2"/>
+      <use href="#b4a" class="pulse d3"/>
+    </g>
 
-  <!-- Right side info -->
-  <text
-    x="925"
-    y="98"
-    text-anchor="end"
-    fill="#6E7681"
-    font-family="monospace"
-    font-size="13"
-  >
-    stack:
-  </text>
+    <!-- Pontos de ramificação -->
+    <g class="late" filter="url(#glow)">
+      <circle class="ring" cx="230" cy="180" r="7"/>
+      <circle class="node" cx="230" cy="180" r="5"/>
+      <circle class="ring" cx="560" cy="58"  r="5" style="animation-delay:.6s"/>
+      <circle class="node" cx="560" cy="58"  r="3.5" style="animation-delay:.6s"/>
+      <circle class="ring" cx="560" cy="312" r="5" style="animation-delay:1.2s"/>
+      <circle class="node" cx="560" cy="312" r="3.5" style="animation-delay:1.2s"/>
+      <circle class="ring" cx="900" cy="104" r="5" style="animation-delay:.3s"/>
+      <circle class="node" cx="900" cy="104" r="3.5" style="animation-delay:.3s"/>
+      <circle class="ring" cx="900" cy="258" r="5" style="animation-delay:1.8s"/>
+      <circle class="node" cx="900" cy="258" r="3.5" style="animation-delay:1.8s"/>
+    </g>
 
-  <text
-    x="925"
-    y="122"
-    text-anchor="end"
-    fill="#299452"
-    font-family="monospace"
-    font-size="14"
-  >
-    React · JavaScript · Python · Java
-  </text>
+    <!-- Faíscas -->
+    <g filter="url(#glow)">
+      <circle class="spark" cx="120"  cy="80"  r="1.6" style="animation-delay:.2s"/>
+      <circle class="spark" cx="330"  cy="40"  r="1.2" style="animation-delay:1.1s"/>
+      <circle class="spark" cx="470"  cy="150" r="1.4" style="animation-delay:2.3s"/>
+      <circle class="spark" cx="760"  cy="80"  r="1.2" style="animation-delay:.7s"/>
+      <circle class="spark" cx="1080" cy="60"  r="1.6" style="animation-delay:1.7s"/>
+      <circle class="spark" cx="1150" cy="140" r="1.2" style="animation-delay:2.8s"/>
+      <circle class="spark" cx="1000" cy="300" r="1.4" style="animation-delay:.4s"/>
+      <circle class="spark" cx="700"  cy="290" r="1.2" style="animation-delay:1.4s"/>
+      <circle class="spark" cx="380"  cy="330" r="1.6" style="animation-delay:2s"/>
+      <circle class="spark" cx="140"  cy="270" r="1.2" style="animation-delay:2.6s"/>
+      <circle class="spark" cx="820"  cy="200" r="1"   style="animation-delay:3s"/>
+      <circle class="spark" cx="300"  cy="230" r="1"   style="animation-delay:.9s"/>
+    </g>
 
-  <text
-    x="925"
-    y="154"
-    text-anchor="end"
-    fill="#6E7681"
-    font-family="monospace"
-    font-size="13"
-  >
-    status:
-  </text>
+    <!-- Nomes das branches -->
+    <text class="label" x="40"   y="168">main</text>
+    <text class="label" x="1010" y="22">feat/react</text>
+    <text class="label" x="1030" y="94">feat/typescript</text>
+    <text class="label" x="1030" y="278">study/python</text>
+    <text class="label" x="1060" y="324">study/java</text>
 
-  <text
-    x="925"
-    y="178"
-    text-anchor="end"
-    fill="#FFFFFF"
-    font-family="monospace"
-    font-size="14"
-  >
-    learning · building · evolving
-  </text>
+    <!-- Sombra atrás do nome para leitura -->
+    <ellipse cx="600" cy="195" rx="430" ry="95" fill="url(#textShade)"/>
 
-  <!-- Bottom detail -->
-  <rect
-    x="42"
-    y="190"
-    width="916"
-    height="1"
-    fill="#299452"
-    opacity="0.20"
-  />
+    <!-- Nome -->
+    <text class="name" x="600" y="190" text-anchor="middle" font-size="64"
+          textLength="640" lengthAdjust="spacingAndGlyphs"
+          fill="url(#nameGrad)" filter="url(#softGlow)">WINICIUS DANIEL</text>
 
+    <line class="line" x1="380" y1="212" x2="820" y2="212"/>
+
+    <text class="role" x="600" y="244" text-anchor="middle" font-size="18" fill="#5BE38F">SOFTWARE DEVELOPER</text>
+
+    <!-- Detalhes de terminal -->
+    <text class="meta" x="26" y="34">$ git log --graph --all<tspan class="cursor" fill="#5BE38F"> ▍</tspan></text>
+    <text class="meta" x="26" y="340">São Paulo · BR</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="18" fill="none" stroke="#299452" stroke-opacity=".45" stroke-width="1.5"/>
 </svg>
