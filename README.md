@@ -2,7 +2,7 @@
 
 <img
   width="100%"
-  src="./assets/header-v2.svg"
+  src="./assets/header-v3.svg"
   alt="Winicius Daniel - Software Developer"
 />
 
@@ -16,10 +16,12 @@
 
 <br>
 
-<img
-  src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=17&duration=2400&pause=800&color=299452&center=true&vCenter=true&width=650&lines=%24+whoami;Winicius+Daniel+-+Software+Developer;%24+stack+--current;React+%7C+TypeScript+%7C+JavaScript+%7C+Python+%7C+Java;%24+status;Sempre+aprendendo.+Sempre+evoluindo."
-  alt="Terminal typing animation"
-/>
+<a href="https://github.com/WnDaniel9">
+  <img
+    src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=5BE38F&center=true&vCenter=true&width=720&lines=%3E+inicializando+timeline...;%3E+branch%3A+main+%E2%80%94+Winicius+Daniel;%3E+React+%C2%B7+TypeScript+%C2%B7+JavaScript+%C2%B7+Python+%C2%B7+Java;%3E+status%3A+sempre+aprendendo%2C+sempre+evoluindo."
+    alt="Animação de digitação"
+  />
+</a>
 
 <br><br>
 
@@ -80,16 +82,24 @@ while (true) {
 
 <table>
 <tr>
-<td align="center" width="140"><sub><b>LINGUAGENS</b></sub></td>
+<td align="center" width="170"><sub><b>LINGUAGENS</b></sub></td>
 <td><img src="https://skillicons.dev/icons?i=html,css,js,ts,python,java&theme=dark" alt="HTML, CSS, JavaScript, TypeScript, Python, Java" /></td>
 </tr>
 <tr>
-<td align="center"><sub><b>FRAMEWORKS</b></sub></td>
-<td><img src="https://skillicons.dev/icons?i=react,vite,bootstrap&theme=dark" alt="React, Vite, Bootstrap" /></td>
+<td align="center"><sub><b>FRONT-END</b></sub></td>
+<td><img src="https://skillicons.dev/icons?i=react,vite,tailwind,bootstrap&theme=dark" alt="React, Vite, Tailwind CSS, Bootstrap" /></td>
 </tr>
 <tr>
 <td align="center"><sub><b>FERRAMENTAS</b></sub></td>
-<td><img src="https://skillicons.dev/icons?i=git,github,vscode,vercel&theme=dark" alt="Git, GitHub, VS Code, Vercel" /></td>
+<td><img src="https://skillicons.dev/icons?i=git,github,vscode,npm,postman,linux&theme=dark" alt="Git, GitHub, VS Code, npm, Postman, Linux" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>DEPLOY & DESIGN</b></sub></td>
+<td><img src="https://skillicons.dev/icons?i=vercel,figma,notion&theme=dark" alt="Vercel, Figma, Notion" /></td>
+</tr>
+<tr>
+<td align="center"><sub><b>🌱 CURRENTLY LEARNING</b></sub></td>
+<td><img src="https://skillicons.dev/icons?i=nodejs,express,mysql,docker&theme=dark" alt="Node.js, Express, MySQL, Docker" /></td>
 </tr>
 </table>
 
@@ -305,6 +315,10 @@ App web de clima com previsão em tempo real, consumindo a API **Open-Meteo**.
 <a href="https://instagram.com/tyk.daniwn">
   <img src="https://img.shields.io/badge/INSTAGRAM-0D1117?style=for-the-badge&logo=instagram&logoColor=299452" alt="Instagram" />
 </a>
+
+<br><br>
+
+<img src="https://komarev.com/ghpvc/?username=WnDaniel9&label=VISITAS+AO+PERFIL&color=299452&style=for-the-badge" alt="Visitas ao perfil" />
 
 <br><br>
 
