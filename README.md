@@ -284,7 +284,7 @@ rotina();
 
 <td width="50%" valign="top">
 
-<h3 align="center">EM BREVE</h3>
+<h3 align="center">Weather-Lab</h3>
 
 <p align="center">
   Novo projeto em desenvolvimento.
@@ -365,7 +365,7 @@ rotina();
 
 <img
   width="100%"
-  src="https://github-readme-activity-graph.vercel.app/graph?username=WnDaniel9&bg_color=0D1117&color=FFFFFF&line=299452&point=299452&area=true&area_color=299452&hide_border=true&custom_title=Gráfico%20de%20Contribuições&radius=8"
+  src="https://github-readme-activity-graph.vercel.app/graph?username=WnDaniel9&bg_color=0D1117&color=FFFFFF&line=299452&point=299452&area=true&area_color=299452&hide_border=true&custom_title=Gráfico%20de%20Contribuições&radius="
   alt="Gráfico de Atividade"
 />
 
