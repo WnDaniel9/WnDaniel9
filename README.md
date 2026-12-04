@@ -2,7 +2,7 @@
 
 <img
   width="100%"
-  src="./assets/header-v3.svg"
+  src="./assets/header-v7.svg"
   alt="Winicius Daniel - Software Developer"
 />
 
