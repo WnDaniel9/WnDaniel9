@@ -3,9 +3,7 @@ name: Generate Snake
 on:
   schedule:
     - cron: "0 0 * * *"
-
   workflow_dispatch:
-
   push:
     branches:
       - main
@@ -14,14 +12,11 @@ jobs:
   generate:
     permissions:
       contents: write
-
     runs-on: ubuntu-latest
-
     steps:
       - uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: TrashYukon9
-
+          github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#299452
@@ -30,6 +25,6 @@ jobs:
         uses: crazy-max/ghaction-github-pages@v4
         with:
           build_dir: dist
-          branch: output
+          target_branch: gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
