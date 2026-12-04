@@ -56,7 +56,7 @@ const winicius = {
   atualmente: {
     estudando: ["React", "TypeScript", "JavaScript", "Python", "Java"],
     explorando: ["Consumo de APIs REST", "Back-end", "Engenharia de Software"],
-    construindo: "Weather Lab — app de clima em React + TypeScript"
+    construindo: "Novos projetos para evoluir como desenvolvedor"
   },
 
   interesses: [
@@ -87,7 +87,7 @@ while (true) {
 </tr>
 <tr>
 <td align="center"><sub><b>FRONT-END</b></sub></td>
-<td><img src="https://skillicons.dev/icons?i=react,vite,tailwind,bootstrap&theme=dark" alt="React, Vite, Tailwind CSS, Bootstrap" /></td>
+<td><img src="https://skillicons.dev/icons?i=react,threejs,vite,tailwind,bootstrap&theme=dark" alt="React, Three.js, Vite, Tailwind CSS, Bootstrap" /></td>
 </tr>
 <tr>
 <td align="center"><sub><b>FERRAMENTAS</b></sub></td>
@@ -104,34 +104,6 @@ while (true) {
 </table>
 
 </div>
-
-<br>
-
-## `> trabalhando-agora`
-
-<table>
-<tr>
-<td width="100%">
-
-### 🌦️ WEATHER LAB &nbsp; <sub><code>🚧 em desenvolvimento</code></sub>
-
-App web de clima com previsão em tempo real, consumindo a API **Open-Meteo**.
-
-<code>React</code> <code>TypeScript</code> <code>Open-Meteo API</code> <code>lucide-react</code>
-
-<!-- Quando tiver um print, descomente a linha abaixo:
-<img src="./assets/weather-lab.png" width="100%" alt="Preview do Weather Lab" />
--->
-
-- [x] Estrutura do projeto e interface base
-- [x] Integração com a API Open-Meteo
-- [ ] Busca por cidade
-- [ ] Previsão dos próximos dias
-- [ ] Deploy na Vercel
-
-</td>
-</tr>
-</table>
 
 <br>
 
@@ -230,18 +202,30 @@ App web de clima com previsão em tempo real, consumindo a API **Open-Meteo**.
 
 </td>
 
-<td width="50%" valign="middle" align="center">
+<td width="50%" valign="top">
 
-<h3>➕ EM BREVE</h3>
+<h3 align="center">🌦️ WEATHER LAB</h3>
 
-<p>
-  Novos projetos a caminho.<br>
-  Acompanhe meus repositórios!
+<a href="https://weather-lab-wn.vercel.app/">
+  <img src="https://raw.githubusercontent.com/WnDaniel9/Weather-Lab/main/docs/01-inicio.png" width="100%" alt="Preview do Weather Lab" />
+</a>
+
+<p align="center">
+  App de clima com previsão por hora e de 7 dias, qualidade do ar e globo 3D interativo. Em português, inglês e espanhol.
 </p>
 
-<a href="https://github.com/WnDaniel9?tab=repositories">
-  <img src="https://img.shields.io/badge/VER_REPOSITÓRIOS-0D1117?style=for-the-badge&logo=github&logoColor=299452" alt="Ver repositórios" />
-</a>
+<p align="center">
+  <code>React</code> <code>TypeScript</code> <code>Three.js</code> <code>Vite</code> <code>Open-Meteo API</code>
+</p>
+
+<p align="center">
+  <a href="https://github.com/WnDaniel9/Weather-Lab">
+    <img src="https://img.shields.io/badge/CÓDIGO-0D1117?style=for-the-badge&logo=github&logoColor=299452" alt="Código Weather Lab" />
+  </a>
+  <a href="https://weather-lab-wn.vercel.app/">
+    <img src="https://img.shields.io/badge/DEMO-0D1117?style=for-the-badge&logo=vercel&logoColor=299452" alt="Demo Weather Lab" />
+  </a>
+</p>
 
 </td>
 
