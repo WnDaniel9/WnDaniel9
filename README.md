@@ -114,7 +114,7 @@ while (true) {
 
 <td width="50%" valign="top">
 
-<h3 align="center">🧊 CUBO MÁGICO INTERATIVO</h3>
+<h3 align="center"> CUBO MÁGICO INTERATIVO</h3>
 
 <!-- Quando tiver o GIF, descomente:
 <a href="https://cube-lab-wn.vercel.app/">
@@ -143,7 +143,7 @@ while (true) {
 
 <td width="50%" valign="top">
 
-<h3 align="center">✅ TODO LIST</h3>
+<h3 align="center"> TODO LIST</h3>
 
 <!-- Quando tiver o print, descomente:
 <a href="https://todo-list-wnd.vercel.app/">
@@ -175,7 +175,7 @@ while (true) {
 
 <td width="50%" valign="top">
 
-<h3 align="center">💼 PERSONAL PORTFOLIO</h3>
+<h3 align="center"> PERSONAL PORTFOLIO</h3>
 
 <!-- Quando tiver o print, descomente:
 <a href="https://danielwnsite.vercel.app/">
@@ -204,7 +204,7 @@ while (true) {
 
 <td width="50%" valign="top">
 
-<h3 align="center">🌦️ WEATHER LAB</h3>
+<h3 align="center"> WEATHER LAB</h3>
 
 <p align="center">
   App de clima com previsão detalhada, qualidade do ar e globo 3D interativo.
